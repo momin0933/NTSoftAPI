@@ -6,5 +6,7 @@ namespace CentralAPI.BusinessLayer.Interface
     {
         //List<RptSubBill> GetSubBill(string projectName, DateTime invoiceDt);
         List<RptSubBill> GetSubBill(string projectName, DateTime fromDate, DateTime toDate);
+
+        List<RptInvoiceDetails> GetInvoiceByInvoiceNo(string invoiceNo);
     }
 }

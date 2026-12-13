@@ -21,6 +21,25 @@ namespace CentralAPI.BusinessLayer.Manager
             _ICommonService = new CommonService(_dbContext);
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
+
+        public List<RptInvoiceDetails> GetInvoiceByInvoiceNo(string invoiceNo)
+        {
+            try
+            {
+                string SP = "SP_GetBillingInfo";
+                DynamicParameters p = new DynamicParameters();
+                p.Add("@QueryChecker", 9);
+                p.Add("@InvoiceNo", invoiceNo);
+                List<RptInvoiceDetails> itemList = _IDapperService.GetAllBySP<RptInvoiceDetails>(SP, p).ToList();
+                return itemList;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving invoice {InvoiceNo}", invoiceNo);
+                throw;
+            }
+        }
+
         //public List<RptSubBill> GetSubBill(string projectName, DateTime invoiceDt)
         //{
         //    try

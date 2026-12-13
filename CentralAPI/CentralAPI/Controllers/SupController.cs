@@ -22,5 +22,12 @@ namespace CentralAPI.Controllers
             if (fromDate > toDate) return BadRequest("From date cannot be after To date");
             return Ok(_ServiceManager.GetSubBill(projectName, fromDate, toDate));
         }
+
+        [HttpGet("GetInvoiceByInvoiceNo")]
+        public ActionResult<List<RptInvoiceDetails>> GetInvoiceByInvoiceNo([FromQuery] string invoiceNo)
+        {
+            if (string.IsNullOrWhiteSpace(invoiceNo)) return BadRequest("InvoiceNo is required");
+            return Ok(_ServiceManager.GetInvoiceByInvoiceNo(invoiceNo));
+        }
     }
 }
