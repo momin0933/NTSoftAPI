@@ -21,7 +21,26 @@ namespace CentralAPI.BusinessLayer.Manager
             _ICommonService = new CommonService(_dbContext);
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
-        public List<RptSubBill> GetSubBill(string projectName, DateTime invoiceDt)
+        //public List<RptSubBill> GetSubBill(string projectName, DateTime invoiceDt)
+        //{
+        //    try
+        //    {
+        //        string SP = "SP_GetSubBill";
+        //        DynamicParameters p = new DynamicParameters();
+        //        p.Add("@QueryChecker", 1);
+        //        p.Add("@ProjectName", projectName);
+        //        p.Add("@InvoiceDt", invoiceDt.Date);
+        //        List<RptSubBill> itemList = _IDapperService.GetAllBySP<RptSubBill>(SP, p).ToList();
+        //        return itemList;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _logger.LogError(ex, "Error retrieving subscription bills");
+        //        throw;
+        //    }
+        //}
+
+        public List<RptSubBill> GetSubBill(string projectName, DateTime fromDate, DateTime toDate)
         {
             try
             {
@@ -29,7 +48,8 @@ namespace CentralAPI.BusinessLayer.Manager
                 DynamicParameters p = new DynamicParameters();
                 p.Add("@QueryChecker", 1);
                 p.Add("@ProjectName", projectName);
-                p.Add("@InvoiceDt", invoiceDt.Date);
+                p.Add("@FromDate", fromDate.Date);
+                p.Add("@ToDate", toDate.Date);
                 List<RptSubBill> itemList = _IDapperService.GetAllBySP<RptSubBill>(SP, p).ToList();
                 return itemList;
             }
