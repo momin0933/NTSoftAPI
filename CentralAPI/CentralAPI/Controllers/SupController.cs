@@ -17,11 +17,17 @@ namespace CentralAPI.Controllers
 
 
         [HttpGet("GetSubBill")]
-        [HttpGet]
-        public ActionResult<List<RptSubBill>> GetSubBill([FromQuery] string projectName, [FromQuery] DateTime invoiceDt)
+        public ActionResult<List<RptSubBill>> GetSubBill([FromQuery] string projectName, [FromQuery] DateTime fromDate, [FromQuery] DateTime toDate)
         {
-            List<RptSubBill> itemList = _ServiceManager.GetSubBill(projectName, invoiceDt);
-            return Ok(itemList);
+            if (fromDate > toDate) return BadRequest("From date cannot be after To date");
+            return Ok(_ServiceManager.GetSubBill(projectName, fromDate, toDate));
+        }
+
+        [HttpGet("GetInvoiceByInvoiceNo")]
+        public ActionResult<List<RptInvoiceDetails>> GetInvoiceByInvoiceNo([FromQuery] string invoiceNo)
+        {
+            if (string.IsNullOrWhiteSpace(invoiceNo)) return BadRequest("InvoiceNo is required");
+            return Ok(_ServiceManager.GetInvoiceByInvoiceNo(invoiceNo));
         }
     }
 }
